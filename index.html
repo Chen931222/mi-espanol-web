@@ -7,11 +7,16 @@
 <!-- impeccable-disable layout-transition -- 實測（2026-09-29，手機尺寸、CPU 降速 4 倍）：展開文法註最慢一格 5ms、動詞變位表 15ms，都沒有掉格；展開動畫是體驗的一部分，改成只動 transform 會讓下面的內容瞬間跳位 -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mi Español · 每天五分鐘的西班牙文</title>
-<meta name="description" content="每天五分鐘學拉美西班牙文：一個文法重點、練 5 題、認 5 個動詞變化、複習當天的單字。19 個對話場景、1,000 多張單字卡、94 條文法、15 首歌的文法註解，加上聽寫、句子重組和錯題複習。">
+<meta name="description" content="每天五分鐘學拉美西班牙文：一個文法重點、練 5 題、開口回一句、複習當天的單字。19 個對話場景、1,000 多張單字卡、75 條文法、15 首歌的文法註解，加上聽寫、句子重組和錯題複習。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mi Español · 每天五分鐘的西班牙文">
-<meta property="og:description" content="19 個對話場景、1,000 多張單字卡、94 條文法、15 首歌的文法註解，加上聽寫、句子重組和錯題複習。">
+<meta property="og:description" content="打開就是一題：你在咖啡廳，想點一杯咖啡，該說 un 還是 una？每天五分鐘，全中文解釋，免費、免註冊。">
 <meta property="og:url" content="https://miespanol.app/">
+<meta property="og:image" content="https://miespanol.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Quiero ＿ café. 選 un 還是 una？">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
@@ -103,6 +108,14 @@ section.in .reveal{opacity:1;transform:none}
 .sec-title{font-family:var(--font-display);font-weight:900;font-size:clamp(1.6rem,4.5vw,2.2rem);line-height:1}
 .sec-es{font-family:var(--font-display);font-style:italic;color:var(--terra);font-weight:600}
 .sec-desc{color:var(--ink-soft);margin:8px 0 24px;font-size:.97rem}
+/* 2026-12-25 考試分區開頭的外部連結:Ruta A2 備考路線(另一個站 ruta-a2.vercel.app) */
+.ruta-link{display:flex;align-items:center;gap:14px;margin:-8px 0 22px;padding:12px 16px;background:var(--card);border:1.5px solid var(--ink);border-radius:14px;box-shadow:3px 4px 0 var(--ink);color:var(--ink);text-decoration:none;max-width:640px}
+.ruta-link:hover{background:var(--paper-2)}
+.ruta-link .rl-badge{flex:none;font-family:var(--font-display);font-weight:900;font-size:1.15rem;background:var(--terra-deep);color:var(--card);border-radius:10px;padding:6px 10px;line-height:1}
+.ruta-link .rl-txt{flex:1;min-width:0;font-size:.95rem;line-height:1.45}
+.ruta-link .rl-txt b{display:block;font-size:1.02rem}
+.ruta-link .rl-txt span{color:var(--ink-soft)}
+.ruta-link .rl-go{flex:none;font-weight:700;color:var(--terra-deep);white-space:nowrap}
 .card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r)}
 
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
@@ -663,18 +676,41 @@ body:not(.on-progreso) footer{margin-top:34px}
 .q1-fb{margin-top:16px;line-height:1.7;color:var(--ink);max-width:34em;outline:none}
 .q1-fb p{margin:0}
 .q1-hint{color:var(--ink-soft);font-size:.92rem}
+/* 換你說 */
+.say-prog{margin:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.86rem;font-weight:700;color:var(--ink-soft)}
+.say-prog .tk-link{margin-left:auto}
+.say-h{margin:14px 0 0;font-size:1.36rem;line-height:1.45;color:var(--ink);outline:none}
+.say-c{display:inline-block}
+.say-line{margin-top:20px}
+.say-who{margin:0;font-size:.86rem;color:var(--ink-soft)}
+.say-es{margin:2px 0 0;font-family:var(--font-display);font-weight:900;font-size:clamp(1.4rem,6.2vw,1.8rem);line-height:1.35;color:var(--ink)}
+.say-cn{margin:3px 0 0;color:var(--ink-soft)}
+.say-asked{margin:10px 0 0;color:var(--ink-soft)}
+.say-asked span{font-family:var(--font-display);font-weight:600;color:var(--ink)}
+.say-asked + .say-line .say-es,.say-line + .say-line .say-es{color:var(--terra-deep)}
+.say-tip,.say-typed{margin:18px 0 0;line-height:1.7;color:var(--ink);max-width:34em}
+.say-typed b{color:var(--terra-deep)}
+.say-play{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:22px 0 8px}
+.say-play .lp-play{min-height:48px}
+.say .tk-link{min-height:44px}
+.say-q{margin:10px 0 0;font-family:var(--font-display);font-weight:900;font-size:1.3rem;color:var(--ink)}
+.say-q .say-cn{display:block;font-family:var(--font-body);font-weight:400;font-size:1rem}
+.say-lab{display:block;margin-top:18px;color:var(--ink-soft)}
+.say-in{display:block;margin-top:8px;max-width:420px;text-align:left}
+.say-cta{margin-top:22px}
+.say-cta .btn{font-size:1rem;padding:13px 26px}
+.say-rate{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px;max-width:420px}
+.say-rate .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;padding:10px 8px;font-size:1.05rem}
+.say-rate small{font-size:.8rem;font-weight:500}
+.say-rate .say-no{background:var(--card);border:2px solid var(--line-strong);color:var(--ink)}
+.say-rate .say-no:hover{border-color:var(--ink)}
+.say-rate .say-yes{background:var(--terra-deep);border:2px solid var(--terra-deep);color:#FCF8EE}
+.say-rate .say-yes:hover{background:var(--ink);border-color:var(--ink)}
+@media(max-width:480px){ .say-cta .btn{width:100%} }
 .rt-more{margin-top:16px;padding-top:14px;border-top:1.5px dashed var(--line-strong)}
 .rt-more-h{margin:0;font-weight:800;color:var(--ink)}
 .rt-more-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .rt-more-row .chip{min-height:40px}
-.wtp{margin-top:16px;padding:14px 16px;border:1.5px dashed var(--line-strong);border-radius:14px;background:var(--paper-2)}
-.wtp-q{margin:0;font-weight:700;color:var(--ink)}
-.wtp-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.wtp-row .chip{min-height:40px}
-.wtp-note{margin:8px 0 0;font-size:.75rem;color:var(--ink-soft)}
-.wtp-mail{margin-top:12px}
-.wtp-mail .wtp-note{display:block;margin:0 0 8px;font-size:.8rem;line-height:1.5}
-.wtp-mail input{flex:1 1 180px;min-height:44px;padding:8px 12px;border:1.5px solid var(--line-strong);border-radius:10px;background:var(--card);font:inherit;color:var(--ink)}
 @media(max-width:480px){
   .rt-step{grid-template-columns:30px 1fr}
   .rt-d{grid-column:2}
@@ -1491,7 +1527,7 @@ body.np-open .note-pop{transform:translateY(0)}
   <section id="gramatica">
     <div class="reveal sec-head"><div class="sec-num">2</div>
       <h2 class="sec-h"><span class="sec-title">文法筆記</span> <span class="sec-es">Gramática</span></h2></div>
-    <p class="reveal sec-desc">隨時查的文法資料庫(<span id="gram-n">62</span> 條)。在搜尋框打關鍵字 —— 中文、西班牙文、時態名稱都行 —— 立刻找到你要的文法。</p>
+    <p class="reveal sec-desc">隨時查的文法資料庫(<span id="gram-n">75 條文法、87 張動詞變化表</span>)。在搜尋框打關鍵字 —— 中文、西班牙文、時態名稱都行 —— 立刻找到你要的文法。</p>
     <div class="gram-search-wrap reveal">
       <svg class="gram-search-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
       <input id="gram-search" class="gram-search" type="search" placeholder="搜尋文法… 例如:虛擬式、命令式、gustar、ir a、過去式、quiera">
@@ -1639,7 +1675,7 @@ body.np-open .note-pop{transform:translateY(0)}
     <div class="card pg-card reveal"><div class="pg-h" id="pg-logros-h"></div><div class="logro-grid" id="pg-logros"></div></div>
     <div class="card pg-card reveal"><div class="pg-h" id="pg-err-h"></div><div id="pg-err"></div></div>
     <div class="card pg-card reveal" id="pg-settings"><div class="pg-h">設定 · Ajustes</div>
-      <div class="pg-set-row" id="pg-set-en"><span class="sub">對話與歌詞的英文對照</span></div><div class="pg-set-row" id="pg-set-wl" hidden></div></div>
+      <div class="pg-set-row" id="pg-set-en"><span class="sub">對話與歌詞的英文對照</span></div></div>
   </section>
 
   <!-- 9 -->
@@ -1647,6 +1683,11 @@ body.np-open .note-pop{transform:translateY(0)}
     <div class="reveal sec-head"><div class="sec-num">9</div>
       <h2 class="sec-h"><span class="sec-title">考試</span> <span class="sec-es">Examen DELE</span></h2></div>
     <p class="reveal sec-desc">準備 Instituto Cervantes 的 <b>DELE A1 / A2</b>。先選級別;「<b>模擬考</b>」照考試時間考完四科、算出離及格差幾分;也可以單科練:<b>口說</b>三題(主題獨白、看照片、情境對話)、<b>寫作</b>兩題、<b>聽力</b>和<b>閱讀</b>選擇題;「考試資訊」有考試結構和 2027 考期。題目都是自己出的,格式照官方範例考卷。</p>
+    <a class="reveal ruta-link" href="https://ruta-a2.vercel.app/" target="_blank" rel="noopener">
+      <span class="rl-badge">A2</span>
+      <span class="rl-txt"><b>Ruta A2 · 備考路線</b><span>2027 台灣場次、報名流程、日程、每週作業時間(另開分頁)</span></span>
+      <span class="rl-go" aria-hidden="true">打開 ↗</span>
+    </a>
     <div class="reveal chips" id="dl-lvl"></div>
     <div class="reveal chips" id="dl-part"></div>
     <div class="reveal" id="dl-main"></div>
@@ -4452,7 +4493,7 @@ function ejHTML(ej,cn){ if(!ej) return "";
           rows.innerHTML=`<div class="gram-cat">${name} · ${list.length}</div><p class="gram-cat-tip">${tip}</p>`;
           const wrap=document.createElement("div"); wrap.className="gram-rows"; list.forEach(v=>wrap.appendChild(verbCard(v,VB[v]))); rows.appendChild(wrap);
           holder.appendChild(rows); rows.style.transitionDelay="0s"; });
-        const gn=$("#gram-n"); if(gn) gn.textContent=document.querySelectorAll("#verb-list .card.verb").length; },0); }
+        const gn=$("#gram-n"); if(gn) gn.textContent=gramCount(); },0); }
     verbList.appendChild(layer);
   });
   { let t0=null; try{ t0=localStorage.getItem(TABKEY); }catch(_){} gramTab(GRAM_LAYERS.some(L=>L.id===t0)?t0:GRAM_LAYERS[0].id); }
@@ -6711,7 +6752,8 @@ function spRender(){
     let rec; try{ rec=new SR(); }catch(_){ showToast("無法啟動語音辨識。"); return; }
     const v=pickESVoice(); rec.lang=(v&&v.lang)||"es-MX"; rec.interimResults=false; rec.maxAlternatives=3;
     mic.classList.add("listening"); mic.innerHTML=svgIcon(ICON.mic,16)+" 正在聽…說吧!";
-    rec.onresult=ev=>{
+    let told=false; $("#sp-diff").innerHTML=""; $("#sp-heard").textContent="";
+    rec.onresult=ev=>{ told=true;
       const res=ev.results[0]; let best={pct:-1,txt:"",html:""};
       for(let i=0;i<res.length;i++){ const r=spCompare(spQ.es,res[i].transcript); if(r.pct>best.pct)best={pct:r.pct,txt:res[i].transcript,html:r.html}; }
       $("#sp-diff").innerHTML=best.html; $("#sp-heard").textContent="辨識到:「"+best.txt+"」";
@@ -6719,8 +6761,10 @@ function spRender(){
       if(best.pct>=0.8){ spScore.ok++; award(3); showToast(svgIcon(ICON.check,13)+" 唸得好!"+Math.round(best.pct*100)+"% · +3 XP"); }
       else { award(1); showToast("唸對 "+Math.round(best.pct*100)+"% · 再試一次!"); }
       $("#sp-score").textContent="本回合 "+spScore.ok+" / "+spScore.total; renderDaily(); };
-    rec.onerror=e=>{ showToast(e.error==="not-allowed"?"請允許瀏覽器使用麥克風。":"語音辨識失敗("+e.error+"),再按一次試試。"); };
-    rec.onend=()=>{ mic.classList.remove("listening"); mic.innerHTML=svgIcon(ICON.mic,16)+" 再說一次"; };
+    rec.onerror=e=>{ told=true; showToast(e.error==="not-allowed"?"請允許瀏覽器使用麥克風。":"語音辨識失敗("+e.error+"),再按一次試試。"); };
+    rec.onend=()=>{ mic.classList.remove("listening"); mic.innerHTML=svgIcon(ICON.mic,16)+" 再說一次";
+      /* 瀏覽器有時什麼都不回(沒有結果、也沒有錯誤),原本畫面完全沒反應 */
+      if(!told&&$("#sp-heard")) $("#sp-heard").textContent="瀏覽器這次沒有辨識出來,不是你唸錯,也沒有記分。可以再按一次,或先聽一次跟著唸。"; };
     try{ rec.start(); }catch(_){}
   };
 }
@@ -7764,7 +7808,7 @@ const RTKEY="miEspanol.ritual";
 const RT_SCENES=[6,2,0,7,8,3,9,10,5,11,12,4,13,1].filter(i=>i<DATA.dialogos.length);
 /* 新字從星期、月份、吃的開始,不照資料順序 */
 const RT_CATS=["時間日期","飲食","數字金錢","衣服顏色","地點方位","天氣季節","常用片語","情緒個性","運動健身","學業工作","人生情感","動作動詞","身體健康","問候用語","家人朋友","興趣活動","住家","交通","公家手續","國家語言","描述用字","副詞"];
-const RT_STEPS=[{k:"gram",t:"重點"},{k:"drill",t:"練題"},{k:"verb",t:"認動詞"},{k:"cards",t:"單字"}];   /* 2026-11-11 加認動詞(rec_apply.py) */
+const RT_STEPS=[{k:"gram",t:"重點"},{k:"drill",t:"練題"},{k:"verb",get t(){ return sayOn()?"換你說":"認動詞"; }},{k:"cards",t:"單字"}];   /* 2026-11-11 加認動詞(rec_apply.py);2026-12-23 第 3 步試改成「換你說」,今天沒有句子要說才考認動詞(見 SAY) */
 /* ROUTE(route_apply.py) */
 /* ── 文法路線(2026-11-11,本人:每日五分鐘看文法筆記、單字卡、動詞會眼花撩亂,改成每天只學一個點) ──
    10 站,每天一站。只排題庫裡已經有 3 題以上的文法筆記,一題都沒另外寫。
@@ -7898,15 +7942,87 @@ function rtClean(r){ const A=Array.isArray, bad=[];
   const dp=r.drillP; if(dp&&!(A(dp.q)&&A(dp.res)&&(dp.v==null||A(dp.v)))) bad.push("drillP");
   const cp=r.cardsP; if(cp&&!(A(cp.q)&&cp.q.every(x=>A(x)&&typeof x[0]==="string"))) bad.push("cardsP");
   const vp=r.verbP; if(vp&&!(A(vp.q)&&vp.q.every(x=>A(x)&&typeof x[0]==="string")&&Number.isInteger(vp.k))) bad.push("verbP");
+  const sp=r.sayP; if(sp&&!(A(sp.q)&&sp.q.every(x=>SAY.some(y=>y.id===x))&&Number.isInteger(sp.k)&&sp.k>=0)) bad.push("sayP");
   bad.forEach(k=>delete r[k]); return bad.length; }
 function rtCatRank(w){ const i=RT_CATS.indexOf(catOf(w)); return i<0?RT_CATS.length:i; }
+/* ===== 第 3 步「換你說」(2026-12-23 試做) =====
+   三個代理各自看過後的共同缺口:每天四步沒有一步要人開口,10 站的答案全是一個字。
+   一天一句新的:先看著聽、跟著唸(learn)→ 蓋起來,只聽對方問、只看中文任務,自己說或打(ask)→ 對答案、自己評(check)。
+   前一天的句子隔天一定再考;卡住的先回來。說得出來的隔 1、3、7、14 天。今天沒有新句也沒有到期的,就照舊考認動詞。
+   不用語音辨識判對錯:辨識常常什麼都不回,會讓人以為是自己唸錯(PRODUCT.md)。打字只列出範例裡沒打到的字,不判分。
+   句子是 AI 照前三站的文法寫的,還沒給母語者看過。加句子加在最後面,id 不要改。
+   紀錄在 miEspanol.say(跟著同步碼、匯出走):{id:{lvl,due:日號,no:上次卡住}};今天的進度在 ritual 的 sayP {q,k,ok,l:這句看過了} */
+const SAY=[
+  {id:"cafe",q:"¿Qué quieres tomar?",qcn:"你想喝什麼?",a:"Quiero un café, por favor.",acn:"我要一杯咖啡,麻煩你。",t:"說你要一杯咖啡,加上「麻煩你」。",tip:"café 是陽性,所以用 un。"},
+  {id:"nombre",q:"¿Cómo te llamas?",qcn:"你叫什麼名字?",a:"Me llamo Ana.",acn:"我叫 Ana。",t:"說你叫什麼名字。",tip:"把 Ana 換成你的名字。Me llamo 就是「我叫」,整塊記起來。",free:["ana"]},
+  {id:"origen",q:"¿De dónde eres?",qcn:"你是哪裡人?",a:"Soy de Taiwán.",acn:"我是台灣人。",t:"說你從台灣來。",tip:"從哪裡來用 ser,「我」是 soy。"},
+  {id:"estar",q:"¿Cómo estás?",qcn:"你好嗎?",a:"Estoy bien, gracias. ¿Y tú?",acn:"我很好,謝謝。你呢?",t:"說你很好、謝謝,再反問他。",tip:"現在的狀態用 estar,「我」是 estoy。"},
+  {id:"agua",q:"¿Algo más?",qcn:"還要別的嗎?",a:"Sí, una botella de agua, por favor.",acn:"要,再一瓶水,麻煩你。",t:"說要,請他再給你一瓶水。",tip:"botella(瓶子)是陰性,所以用 una。"},
+  {id:"hotel",q:"¿Dónde estás?",qcn:"你在哪裡?",a:"Estoy en el hotel.",acn:"我在飯店。",t:"說你在飯店。",tip:"人在哪裡也用 estar。hotel 是陽性,所以用 el。"}];
+const SAYKEY="miEspanol.say"; let sayLog=lsGet(SAYKEY,{}), sayPh="ask", sayTxt="", sayEye=false, sayD="";
+function sayOk(){ const o=x=>x&&typeof x==="object"&&!Array.isArray(x); if(!o(sayLog)) sayLog={};
+  Object.keys(sayLog).forEach(k=>{ const d=sayLog[k]; if(!o(d)||!Number.isFinite(d.due)) delete sayLog[k]; else d.lvl=Math.max(0,Math.min(RT_GAP.length-1,d.lvl|0)); }); return sayLog; }
+/* 今天說哪幾句(最多 2 句):昨天的和卡住的先 → 一句新的 → 其他到期的 */
+function sayPlan(r){ const L=sayOk(), today=dnum(r.d), due=SAY.filter(x=>L[x.id]&&L[x.id].due<=today).sort((a,b)=>(L[b.id].no?1:0)-(L[a.id].no?1:0)||L[a.id].due-L[b.id].due);
+  const q=due.filter(x=>!L[x.id].lvl).slice(0,2), nw=SAY.find(x=>!L[x.id]); if(nw&&q.length<2) q.push(nw);
+  due.forEach(x=>{ if(q.length<2&&q.indexOf(x)<0) q.push(x); }); return q.map(x=>x.id); }
+/* 今天第 3 步是不是「換你說」:一天之內固定。改版那天認動詞已經開始或做完的,照舊 */
+function sayOn(){ const r=rtToday(); if(r.sayP) return r.sayP.q.length>0; if(r.verb||r.verbP) return false;
+  r.sayP={q:sayPlan(r),k:0,ok:0}; rtSave(); return r.sayP.q.length>0; }
+function sayDesc(r){ const L=sayOk(), n=r.sayP.q.filter(x=>!L[x]).length, o=r.sayP.q.length-n; return "聽一句,自己回一句。"+[o?`說過的 ${o} 句`:"",n?`新的 ${n} 句`:""].filter(Boolean).join("、"); }
+function rtGoSay(){ show("hoy"); sayStart(); }
+function sayStart(){ const r=rtToday(), p=r.sayP, id=p.q[p.k]; sayD=r.d; sayPh=!sayOk()[id]&&!p.l?"learn":"ask"; sayTxt=""; sayEye=sayMute(); sayRender(); }
+/* 沒有西語語音的裝置聽不到對的問題,直接把字給出來 */
+function sayMute(){ if(!window.speechSynthesis) return true; return speechSynthesis.getVoices().length>0&&!pickESVoice(); }
+function sayMiss(x,txt){ const has=new Set(rtNorm(txt).split(/\s+/)); return x.a.split(/\s+/).filter(w=>{ const k=rtNorm(w); return k&&!has.has(k)&&(x.free||[]).indexOf(k)<0; }).map(w=>w.replace(/[¿?¡!.,]/g,"")); }
+function sayRender(){ const box=$("#hoy-hero"), r=rtToday(); if(!box) return; if(r.d!==sayD||!r.sayP||r.verb){ renderHoy(); return; }
+  const p=r.sayP, x=SAY.find(y=>y.id===p.q[p.k]), old=sayOk()[x.id];
+  const line=(who,es,cn)=>`<div class="say-line"><p class="say-who">${who}</p><p class="say-es"><span lang="es">${esc(es)}</span> ${spkHTML(es)}</p><p class="say-cn">${esc(cn)}</p></div>`;
+  const play=`<div class="say-play"><button class="lp-play" type="button" id="say-play">${svgIcon(ICON.vol,16)} 聽對方問</button><button class="lp-play slow" type="button" id="say-slow">${svgIcon(ICON.vol,13)} 慢速</button></div>`;
+  let h, body;
+  if(sayPh==="learn"){ h="新的一句,先聽,跟著唸兩次。";
+    body=line("對方問",x.q,x.qcn)+line("你回",x.a,x.acn)+`<p class="say-tip">${esc(x.tip)}</p><div class="say-cta"><button class="btn rt-go" type="button" id="say-hide">蓋起來,換我說 ›</button></div>`; }
+  else if(sayPh==="ask"){ h=x.t.split(",").map((c,i,A)=>`<span class="say-c">${esc(c)}${i<A.length-1?",":""}</span>`).join("");
+    body=play+(sayEye?`<p class="say-q"><span lang="es">${esc(x.q)}</span><span class="say-cn">${esc(x.qcn)}</span></p>`:`<button class="tk-link" type="button" id="say-eye">聽不懂,看字</button>`)+
+      `<label class="say-lab" for="say-in">說出聲音。旁邊有人的話,打字也可以。</label><input class="lp-input say-in" id="say-in" lang="es" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" value="${esc(sayTxt)}">`+
+      `<div class="say-cta"><button class="btn rt-go" type="button" id="say-check">對答案</button></div>`; }
+  else { h="你剛剛說的,跟這句像嗎?"; const m=sayTxt?sayMiss(x,sayTxt):null;
+    body=`<p class="say-asked"><span lang="es">${esc(x.q)}</span> ${esc(x.qcn)}</p>`+line("你可以這樣回",x.a,x.acn)+
+      (m?`<p class="say-typed">你打的:<span lang="es">${esc(sayTxt)}</span><br>${m.length?`範例裡這幾個字你沒打到:<b lang="es">${esc(m.join("、"))}</b>。換個說法不一定算錯。`:"範例裡的字都打到了。"}</p>`:"")+
+      `<p class="say-tip">${esc(x.tip)}</p><div class="say-rate"><button class="btn say-no" type="button" id="say-no">卡住了<small>明天再考你</small></button><button class="btn say-yes" type="button" id="say-yes">說出來了<small>${sayNext(old)}</small></button></div>`; }
+  box.innerHTML=`<div class="say"><p class="say-prog">換你說 · 第 ${p.k+1} / ${p.q.length} 句${old?(old.no?" · 上次卡住的":" · 之前說過的"):""}<button class="tk-link" type="button" id="say-back">回今天</button></p><h2 class="say-h" id="say-h" tabindex="-1">${h}</h2>${body}</div>`;
+  $("#hoy-quick").innerHTML=""; $("#hoy-video").hidden=true;
+  const on=(id,f)=>{ const b=$("#"+id); if(b) b.onclick=f; }, stop=()=>{ try{ speechSynthesis.cancel(); }catch(_){} };
+  const go=ph=>{ stop(); sayPh=ph; sayRender(); };
+  on("say-back",()=>{ stop(); show("hoy"); });
+  on("say-hide",()=>{ const t=rtToday(); if(t.sayP){ t.sayP.l=1; rtSave(); } go("ask"); });
+  on("say-play",()=>speak(x.q,null)); on("say-slow",()=>speak(x.q,null,0.55));
+  const inp=$("#say-in");
+  on("say-eye",()=>{ sayTxt=inp.value; sayEye=true; sayRender(); });
+  const chk=()=>{ sayTxt=inp.value.trim(); go("check"); };
+  on("say-check",chk); if(inp) inp.onkeydown=e=>{ if(e.key==="Enter"&&!e.isComposing){ e.preventDefault(); chk(); } };
+  on("say-no",()=>sayRate(false)); on("say-yes",()=>sayRate(true));
+  const hd=$("#say-h"); hd.focus({preventScroll:true});
+  try{ window.scrollTo({top:0,behavior:"instant"}); }catch(_){ window.scrollTo(0,0); } }
+function sayNext(d){ const n=d&&!d.no?RT_GAP[Math.min(d.lvl+1,RT_GAP.length-1)]:1; return n===1?"明天再確認一次":n+" 天後再考你"; }
+/* 自己評;分數不分說得好不好,有開口就給一樣的 XP */
+function sayRate(ok){ try{ speechSynthesis.cancel(); }catch(_){}
+  const r=rtToday(), p=r.sayP; if(r.d!==sayD||!p||r.verb){ renderHoy(); return; }
+  const id=p.q[p.k], d=sayOk()[id], today=dnum(r.d), lvl=ok&&d&&!d.no?Math.min(d.lvl+1,RT_GAP.length-1):0;
+  sayLog[id]={lvl,due:today+RT_GAP[lvl]}; if(!ok) sayLog[id].no=1;
+  try{ localStorage.setItem(SAYKEY,JSON.stringify(sayLog)); }catch(_){}
+  if(ok) p.ok=(p.ok||0)+1; p.k++; delete p.l; rtSave(); award(2);
+  if(p.k<p.q.length){ sayStart(); return; }
+  rtDone("verb",{sayOk:p.ok||0,sayN:p.q.length}); show("hoy");   /* 首頁自己有「繼續:單字」,不用再浮一條 */
+  const c=$("#rt-start"); if(c) c.focus({preventScroll:true}); try{ window.scrollTo({top:0,behavior:"instant"}); }catch(_){} }
+/* ===== /換你說 ===== */
 const RT_SEC={talk:"dialogos",drill:"ejercicios",verb:"verbos",cards:"vocabulario"};
 const rtCrumbEl=document.createElement("div"); rtCrumbEl.className="rt-crumb"; rtCrumbEl.id="rt-crumb";
 function rtCrumb(k){ const sec=document.getElementById(RT_SEC[k]); const head=sec&&sec.querySelector(".sec-head"); if(!head){ rtCrumbEl.remove(); return; }
   const i=RT_STEPS.findIndex(s=>s.k===k)+1;
   rtCrumbEl.innerHTML=`今天的五分鐘 · 第 ${i} 步,共 ${RT_STEPS.length} 步 <button class="tk-link" type="button">回今天</button>`;
   rtCrumbEl.dataset.sec=RT_SEC[k]; rtCrumbEl.querySelector("button").onclick=()=>show("hoy"); head.after(rtCrumbEl); }
-function rtGo(k){ rtBarHide(); ({gram:rtGoGram,talk:rtGoTalk,cards:rtGoCards,drill:rtGoDrill,verb:rtGoVerb})[k](); if(!rtToday()[k]&&RT_SEC[k]&&RT_STEPS.some(s=>s.k===k)) rtCrumb(k); }
+function rtGo(k){ rtBarHide(); ({gram:rtGoGram,talk:rtGoTalk,cards:rtGoCards,drill:rtGoDrill,verb:sayOn()?rtGoSay:rtGoVerb})[k](); if(!rtToday()[k]&&!(k==="verb"&&sayOn())&&RT_SEC[k]&&RT_STEPS.some(s=>s.k===k)) rtCrumb(k); }
 /* 第 1 步就在首頁:重點那塊 */
 /* 從今天的重點打開完整筆記:下面留一條「去練題」,不用自己找路回來 */
 function rtNote(title){ openGram(title); const r=rtToday(); if(!r.drill) rtBar("看完了就回來練題。","去練題",()=>{ r.gram=1; rtSave(); rtGo("drill"); }); }
@@ -7964,15 +8080,13 @@ function rtBarHide(){ rtBarEl.hidden=true; document.body.classList.remove("rt-ba
 function rtBarH(){ if(!rtBarEl.hidden) document.body.style.setProperty("--rtbar-h",rtBarEl.offsetHeight+"px"); }
 addEventListener("resize",rtBarH);
 
-/* ===== 付費意願與錯誤回報:匿名計數,送到 /api/feedback(只收固定選項,不收文字) ===== */
-const WTPKEY="miEspanol.wtpAsked";
-const WTP_OPTS=[["none","不會付"],["m30","每月 NT$30"],["m60","每月 NT$60"],["m120","每月 NT$120"]];
+/* ===== 錯誤回報與匿名計數,送到 /api/feedback(只收固定選項,不收文字)。付費問題與候補名單 2026-12-23 拿掉:決定不賣,兩個月也沒人填 ===== */
 function fbSend(body){ try{ return fetch("/api/feedback",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).catch(()=>{}); }catch(_){ return Promise.resolve(); } }
 
 /* ===== 匿名計數(2026-10-25):推估 YouTube 有沒有帶人來。不帶來源(手打網址本來就沒有),只能看上片時間前後的變化。
    送 /api/feedback {type:"ev"},日期由伺服器記(台北時間) =====
    new 新的瀏覽器(進站時沒有任何 miEsp 開頭的紀錄,見最前面的 EV_NEW)/ back 來過的瀏覽器今天第一次來 /
-   start 按「開始今天的五分鐘」/ done 三步做完(不一定經過 start,從分頁直接做完也算)/ video 點今日影片(排好的播完後是「去頻道」),2026-11-17 起也算對話頁場景列的「看這段的對談片」/
+   q1 第一次來的人點了首頁那題 un／una(2026-12-23;原本要按「再練 5 題」才量得到)/ start 按「開始今天的五分鐘」/ done 三步做完(不一定經過 start,從分頁直接做完也算)/ video 點今日影片(排好的播完後是「去頻道」),2026-11-17 起也算對話頁場景列的「看這段的對談片」/
    pick(2026-12-23 起不再送,那塊拿掉了)在「從影片來的?」點了哪一支(2026-10-28,多帶 ep,例如 ep01;伺服器記成「日期|ep」;每一支各記一次)/
    try 今天練過了(2026-10-28,拿到任何 XP 都算,從哪個分頁練的都一樣;start 只量得到「今天」那顆按鈕)/
    esc 從場景網址 ?escena= 進站、而且找得到那個場景(2026-11-18,多帶 sc 場景代號與 nb 新或回訪;這種網址目前只放在 YouTube 說明欄與置頂留言)/
@@ -8006,29 +8120,6 @@ const EV_NB=EV_NEW?"new":"back";   /* 這次進站算新或回訪,esc、yt 一�
 try{ if(/(^|\.)(youtube\.com|youtu\.be)$/i.test(new URL(document.referrer).hostname)) evAct("yt",{nb:EV_NB}); }catch(_){}
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") evVisit(); });
 { const b=$("#hoy-video"); if(b) b.addEventListener("click",e=>{ if(e.target.closest&&e.target.closest(".hv-go")) evAct("video"); }); }
-function wtpHTML(){ let asked=null; try{ asked=localStorage.getItem(WTPKEY); }catch(_){}
-  if(asked||Object.keys(stats.days||{}).length<3) return "";   /* 至少來三天才問(2026-12-23:第一天就問,兩個試用的人都覺得太早) */
-  return `<div class="wtp" id="wtp"><p class="wtp-q">問一件事:如果這五分鐘要付費,你最多願意付多少?</p>
-    <div class="wtp-row">${WTP_OPTS.map(([v,t])=>`<button class="chip" type="button" data-wtp="${v}">${t}</button>`).join("")}</div>
-    <p class="wtp-note">匿名,只記你選了哪一個。</p></div>`; }
-/* 候補名單的 email 只存在這台裝置(key 不用 miEspanol. 開頭,不會跟著同步碼上傳),讓人之後能自己移除 */
-const WLKEY="miEsp_waitlistEmail";
-function wtpAnswer(v){ try{ localStorage.setItem(WTPKEY,v); }catch(_){}
-  fbSend({type:"wtp",choice:v}); const w=$("#wtp"); if(!w) return;
-  w.innerHTML='<p class="wtp-q">謝謝,收到了。</p>'+(v==="none"?"":`
-    <form class="wtp-mail" id="wtp-mail">
-      <label class="wtp-note" for="wtp-email">付費版上線時要通知你嗎?留 email 就好。只用來寄那一封通知,不會給別人;之後想取消,到「學習進度 · 設定」按移除。</label>
-      <div class="wtp-row"><input id="wtp-email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required maxlength="120"><button class="btn" type="submit">通知我</button></div>
-    </form>`);
-  const f=$("#wtp-mail"); if(f) f.onsubmit=e=>{ e.preventDefault(); const em=$("#wtp-email").value.trim().toLowerCase(); if(!em) return;
-    fbSend({type:"waitlist",email:em}); try{ localStorage.setItem(WLKEY,em); }catch(_){}
-    w.innerHTML='<p class="wtp-q">好,付費版上線時寄信給你。</p>'; wlRender(); }; }
-/* 學習進度 · 設定:留過 email 的人可以自己移除 */
-function wlRender(){ const box=$("#pg-set-wl"); if(!box) return; let em=null; try{ em=localStorage.getItem(WLKEY); }catch(_){}
-  box.hidden=!em; if(!em) return;
-  box.innerHTML=`<span class="sub">付費版候補名單:${esc(em)}</span><button class="tk-link" type="button" id="wl-remove">移除我的 email</button>`;
-  $("#wl-remove").onclick=()=>{ fbSend({type:"waitlist",email:em,remove:true}); try{ localStorage.removeItem(WLKEY); }catch(_){} box.innerHTML='<span class="sub">已從候補名單移除。</span>'; }; }
-
 /* ===== 第一次來的人(2026-12-23):打開就是一題,點一下就有回應 =====
    只給還沒有 XP、路線在第 1 站的瀏覽器;練過的人看到的是原本的「今天的五分鐘」 */
 const hoyFirst=st=>st===0&&!(xp.total>0);
@@ -8041,7 +8132,7 @@ function hoyFirstHTML(){
     `<div class="q1-fb">${q1Pick?`<p><b>${q1Pick==="un"?"對了。":"差一點,是 un。"}</b>café 是陽性,「一杯」用 un。換成啤酒 cerveza 是陰性,就變成 una cerveza。</p>`:`<p class="q1-hint">猜錯沒關係,點了就告訴你為什麼。</p>`}</div>`+
     (q1Pick?`<div class="hoy-cta"><button class="btn rt-go" id="rt-start">再練 5 題 ›</button><button class="tk-link" type="button" id="rt-note">看完整筆記</button></div>`:"")+`</div>`; }
 /* 答完只換裡面,不重畫整頁(重畫會再淡入一次);焦點放在解釋上,讀屏才會先唸對錯 */
-function hoyFirstBind(){ $$("#hoy-hero [data-q1]").forEach(b=>b.onclick=()=>{ q1Pick=b.dataset.q1; $("#hoy-hero .q1").outerHTML=hoyFirstHTML();
+function hoyFirstBind(){ $$("#hoy-hero [data-q1]").forEach(b=>b.onclick=()=>{ q1Pick=b.dataset.q1; evAct("q1"); $("#hoy-hero .q1").outerHTML=hoyFirstHTML();
   $("#rt-start").onclick=()=>{ const r=rtToday(); evAct("start"); r.gram=1; rtSave(); rtGo("drill"); };
   $("#rt-note").onclick=()=>rtNote(ROUTE[0]);
   const f=$("#hoy-hero .q1-fb"); f.tabIndex=-1; f.focus({preventScroll:true}); }); }
@@ -8056,7 +8147,7 @@ function renderHoy(){
   const nRev=Math.min(2,Object.keys(routeOk().done).filter(i=>+i!==st).length);
   const desc={gram:`${stLbl} · ${title}`,
     drill:r.drill&&r.stN!=null?`這站 ${r.stOk} / ${r.stN}${r.pass?",過了":",明天這站再練一次"}`:(nRev?`這站 3 題 + 複習 ${nRev} 題`:"這站的題目,沒打重音也算對"),
-    verb:r.verb&&r.verbN!=null?`${r.verbOk} / ${r.verbN}`:"5 個現在式,認出是哪個動詞、誰在做",
+    verb:sayOn()?(r.verb?`${r.sayN||0} 句,說出來 ${r.sayOk||0} 句`:sayDesc(r)):r.verb&&r.verbN!=null?`${r.verbOk} / ${r.verbN}`:"5 個現在式,認出是哪個動詞、誰在做",
     cards:r.cards?`${r.cardsN||0} 張`:rtQueueDesc(rtQueue())};
   const next=RT_STEPS.find(s=>!r[s.k]), doneN=RT_STEPS.filter(s=>r[s.k]).length;
   const list=`<ol class="rt-steps">${RT_STEPS.map((s,i)=>`<li class="rt-step${r[s.k]?" done":""}${s===next?" now":""}"><span class="rt-n">${r[s.k]?svgIcon(ICON.check,18):i+1}</span><span class="rt-t">${s.t}</span><span class="rt-d">${esc(desc[s.k])}</span></li>`).join("")}</ol>`;
@@ -8076,7 +8167,7 @@ function renderHoy(){
     const R=routeOk(), nst=R.st;
     const tmr=r.pass===0?`明天:${title} 再練一次(3 題對 2 題才往下)`:
       nst<ROUTE.length?`明天:第 ${nst+1} 站 · ${ROUTE[nst]}`:"10 站都走完了。之後每天挑最該複習的那站";
-    const sum=[r.drillN?`練題 ${r.drillOk} / ${r.drillN}${r.stN!=null?`(這站 ${r.stN} 題對 ${r.stOk} 題${r.pass?",過了":""})`:""}`:"", r.verbN?`認動詞 ${r.verbOk} / ${r.verbN}`:"", r.cardsN?`單字 ${r.cardsN} 張`:""].filter(Boolean).join(" · ");
+    const sum=[r.drillN?`練題 ${r.drillOk} / ${r.drillN}${r.stN!=null?`(這站 ${r.stN} 題對 ${r.stOk} 題${r.pass?",過了":""})`:""}`:"", r.sayN?`開口說出 ${r.sayOk} / ${r.sayN} 句`:"", r.verbN?`認動詞 ${r.verbOk} / ${r.verbN}`:"", r.cardsN?`單字 ${r.cardsN} 張`:""].filter(Boolean).join(" · ");
     const nAll=POOL.filter(e=>e.g===title).length;
     head=`<h2 class="hoy-hi">¡Listo!<span>今天的五分鐘做完了</span></h2>`;
     foot=`${sum?`<p class="rt-sum">${sum}</p>`:""}<p class="rt-next">${ss?`連續 ${ss} 天。`:""}${esc(tmr)}。</p>`+
@@ -8084,7 +8175,7 @@ function renderHoy(){
       `<button class="chip" type="button" data-more="note">看完整筆記:${esc(title)}</button>`+
       (nAll>(r.drillN||0)?`<button class="chip" type="button" data-more="all">這站全部 ${nAll} 題</button>`:"")+
       `<button class="chip" type="button" data-more="verbs">動詞變化練習</button>`+
-      `<button class="chip" type="button" data-more="talk">聊一段:${esc(sc.scene)}</button></div></div>`+wtpHTML();
+      `<button class="chip" type="button" data-more="talk">聊一段:${esc(sc.scene)}</button></div></div>`;
   }
   box.innerHTML=head+point+list+foot+
     (ln?`<div class="daily-line"><span class="daily-tag">今日一句</span><span class="daily-es">${esc(ln.es)}</span> ${spkHTML(ln.es)}<div class="daily-cn">${esc(ln.cn)}</div></div>`:"");
@@ -8093,7 +8184,6 @@ function renderHoy(){
   if(go) go.onclick=()=>{ evAct("start"); if(next.k==="gram"){ r.gram=1; rtSave(); rtGo("drill"); } else rtGo(next.k); };
   const nb=$("#rt-note"); if(nb) nb.onclick=()=>rtNote(title);
   $$("#hoy-hero [data-more]").forEach(b=>b.onclick=()=>({note:()=>openGram(title),all:()=>practiceGram(title),verbs:()=>show("verbos"),talk:()=>rtGo("talk")})[b.dataset.more]());
-  $$("#wtp [data-wtp]").forEach(b=>b.onclick=()=>wtpAnswer(b.dataset.wtp));
   $("#hoy-quick").innerHTML=`<div class="hoy-quick-h">${svgIcon(ICON.game,17)} 還想多練 · Más</div><div class="hoy-grid">
     <button class="hoy-card" data-talk="1">${svgIcon(ICON.chat,22)}<b>聊一段</b><span>${esc(sc.scene)}</span></button>
     <button class="hoy-card" data-go="vocabulario">${svgIcon(ICON.game,22)}<b>配對小遊戲</b><span>三分鐘熱身</span></button>
@@ -8181,7 +8271,7 @@ show=function(id){ _showBase(id); closeNotePop();
   try{ if(id!=="dialogos"&&SPLIT_ID!=="dialogos"&&$("#dialogos").classList.contains("dlg-open")) dlgPickRender(false);
        if(id!=="vocabulario"&&SPLIT_ID!=="vocabulario"&&$("#vocabulario").classList.contains("vc-open")) vcPickRender(false);
        if(id!=="canciones"&&SPLIT_ID!=="canciones"&&$("#canciones").classList.contains("song-open")) songPickRender(false); }catch(_){}
-  if(rtCrumbEl.dataset.sec&&rtCrumbEl.dataset.sec!==id) rtCrumbEl.remove(); document.body.classList.toggle("on-progreso",id==="progreso"); if(id==="progreso"){ renderProgreso(); wlRender(); } if(id==="hoy"){ rtBarHide(); renderHoy(); } };
+  if(rtCrumbEl.dataset.sec&&rtCrumbEl.dataset.sec!==id) rtCrumbEl.remove(); document.body.classList.toggle("on-progreso",id==="progreso"); if(id==="progreso"){ renderProgreso(); } if(id==="hoy"){ rtBarHide(); renderHoy(); } };
 
 /* 單字卡頂端 2 顆顯示＋14 顆主題＋4 顆狀態晶片,收成一行「目前的選擇 · 更換」。晶片沒拆,只是收起來 */
 const VC_MODE_LABEL={both:"中西對照",flip:"翻卡測驗"}, VC_FILTER_LABEL={all:"全部",due:"今日到期",review:"學習中",learned:"已學會"};
@@ -8295,7 +8385,7 @@ var SPLIT_ID=null;
     ph=document.createComment("split"); el.before(ph); body.appendChild(el); el.classList.add("active","in");
     SPLIT_ID=id; tEl.textContent=tabOf(id).cn; box.hidden=false; document.body.classList.add("split-on"); body.scrollTop=0; applySize();
     box.querySelector('[data-sa="big"]').textContent="放大";
-    try{ if(id==="progreso"){ renderProgreso(); wlRender(); } if(id==="hoy") renderHoy(); }catch(_){}
+    try{ if(id==="progreso"){ renderProgreso(); } if(id==="hoy") renderHoy(); }catch(_){}
     try{ sessionStorage.setItem(SKEY,id); }catch(_){} };
   box.addEventListener("click",e=>{ const b=e.target.closest("[data-sa]"); if(!b) return; const a=b.dataset.sa;
     if(a==="close") splitClose();
@@ -8387,10 +8477,12 @@ checkLogros();
 renderDlg(); buildVList(); renderSong(); buildVerbos(); vrInit(); renderDaily(); show("hoy");
 /* 場景網址 ?escena=mi-rutina(2026-11-17):從 YouTube 說明欄、置頂留言點進來,直接進那段對話的逐句模式。
    代號 = 場景西文名去重音、小寫、空白換成 -;找不到就照常停在今天頁。 */
+/* 文法和變化表分開數,跟首頁介紹講同一套數字(2026-12-23:原本這裡寫 162、介紹寫 94) */
+function gramCount(){ const n=document.querySelectorAll("#verb-list .card.verb").length, c=document.querySelectorAll("#g-conj .card.verb").length; return `${n-c} 條文法、${c} 張動詞變化表`; }
 function sceneSlug(d){ return String(d.es||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""); }
 try{ const want=new URLSearchParams(location.search).get("escena");
   if(want){ const i=DATA.dialogos.findIndex(d=>sceneSlug(d)===want.toLowerCase()); if(i>=0){ evAct("esc",{sc:sceneSlug(DATA.dialogos[i]),nb:EV_NB}); requestAnimationFrame(()=>hfGo(i)); } } }catch(_){}
-{ const gn=$("#gram-n"); if(gn) gn.textContent=document.querySelectorAll("#verb-list .card.verb").length; }
+{ const gn=$("#gram-n"); if(gn) gn.textContent=gramCount(); }
 if("serviceWorker" in navigator){ window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); }
 </script>
 </body>

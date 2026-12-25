@@ -14,3 +14,6 @@ CHANGELOG.md
 _textbook/
 # 2026-11-16 動詞工具(verbecc)的執行紀錄,11-11 起誤上公開站
 *.log
+
+# 2026-12-25 Ruta A2 備考路線是另一個 Vercel 專案(ruta-a2.vercel.app),原始檔放這裡備查,不跟主站一起發佈
+ruta-a2/
