@@ -1777,8 +1777,9 @@ const EV_NEW=(()=>{ try{ return !Object.keys(localStorage).some(k=>k.startsWith(
         if(BAD_EL.test(tag)){ fRemove.call(el); continue; }
         const at=gAttrs.call(el);
         for(let j=at.length-1;j>=0;j--){ const a=at[j], n=a.name.toLowerCase();
-          /* 最後一條:<img name=getElementById> 會讓 document.getElementById 變成那張圖,整站壞掉(不會執行程式,但會一直壞到清資料) */
-          if(n.indexOf("on")===0 || n==="srcdoc" || (URL_AT.test(n) && badUrl(a.value)) || (n==="name" && tag==="img" && (a.value in document))) fRmAttr.call(el,a.name); }
+          /* 最後一條:圖片的 name 一律拿掉。<img name=getElementById> 會讓 document.getElementById 變成那張圖,整站壞掉(不會執行程式,但會一直壞到清資料);
+             只擋「name 撞到 document 的屬性」不夠:<img name=隨便 id=getElementById> 一樣會蓋掉,而圖片沒有 name 時 id 就不會被掛到 document 上 */
+          if(n.indexOf("on")===0 || n==="srcdoc" || (URL_AT.test(n) && badUrl(a.value)) || (n==="name" && tag==="img")) fRmAttr.call(el,a.name); }
       }
     }
     /* ctxOf:照「之後要放進去的那個元素」的標籤和命名空間解析(table、select、svg 裡的解析規則都不一樣) */
@@ -7510,7 +7511,7 @@ function mkQuiz(k){ const box=$("#dl-mock"); if(!box) return; const x=dl.mk.sec[
   if(!done&&mkRem(k)<=0) return mkSubmit(k,sets,true);
   const all=sets.flatMap((c,si)=>dlFlat(c).map((q,qi)=>({q,key:si+"-"+qi,c})));
   const ok=all.filter(r=>x.ans[r.key]===r.q.a).length;
-  box.innerHTML=(done?`<div class="pg-h">${MK_N[k]} · ${x.pts} / 25</div><div class="dl-score"><b>${ok} / ${all.length} 題</b><span>${x.late?"時間到,自動交卷。":""}換算 ${x.pts} / 25 分。</span></div>`
+  box.innerHTML=(done?`<div class="pg-h">${MK_N[k]} · ${esc(x.pts)} / 25</div><div class="dl-score"><b>${ok} / ${all.length} 題</b><span>${x.late?"時間到,自動交卷。":""}換算 ${esc(x.pts)} / 25 分。</span></div>`
       :mkBar(k)+`<p class="dl-p">${aud?"先看題目再按播放。每段錄音<b>最多放兩次</b>,跟考試一樣。":"不能看中文,跟考試一樣。"}時間到會自動交卷。</p>`)+
     sets.map((c,si)=>mkSetHTML(c,si,done,x.ans,aud,x.plays)).join("")+
     `<div class="dl-acts">${done?"":`<button class="btn" id="mk-sub" type="button">交卷</button>`}<button class="btn sec" id="mk-back" type="button">${done?"回模擬考":"先離開(時間照走)"}</button></div>`;
