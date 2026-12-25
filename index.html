@@ -1740,6 +1740,73 @@ body.np-open .note-pop{transform:translateY(0)}
 <script>
 /* 匿名計數(2026-10-25)要知道這個瀏覽器是不是第一次來,得在任何程式寫 localStorage 之前看,所以放在最前面;用法見「匿名計數」那段 */
 const EV_NEW=(()=>{ try{ return !Object.keys(localStorage).some(k=>k.startsWith("miEsp")); }catch(_){ return false; } })();
+/* ===== 寫進畫面前的統一過濾(2026-12-25) =====
+   進度資料會跟著同步碼、匯入備份進站,裡面本來就有自由文字(自己貼的歌、寫作答案、AI 的修正),
+   在入口擋不乾淨;一個一個補 esc() 又一定會漏(全站兩百多處 innerHTML)。所以改在出口擋一次:
+   innerHTML / outerHTML / insertAdjacentHTML 的內容先在一份「不會執行任何東西」的文件裡解析,
+   拿掉會執行程式的東西(on* 事件屬性、script/iframe 這類元素、javascript: 這類網址),再把節點搬進頁面。
+   節點是直接搬、不轉回字串再解析一次,所以沒有「過濾後重新解析又活過來」的問題。
+   站上自己的模板完全不用這些寫法(2026-12-25 查過:沒有 on*= 屬性、沒有 javascript:、沒有 iframe/form),
+   所以正常畫面不受影響;漏掉 esc() 的地方最多只會多出一段不會動的 HTML。
+   之後如果模板要用 inline 事件或 iframe,會被這裡拿掉 —— 改用 addEventListener,或來這裡放行。 */
+(function(){
+  try{
+    const inert=document.implementation.createHTMLDocument("");
+    const dI=Object.getOwnPropertyDescriptor(Element.prototype,"innerHTML");
+    const dO=Object.getOwnPropertyDescriptor(Element.prototype,"outerHTML");
+    const nIA=Element.prototype.insertAdjacentHTML;
+    /* 下面一律用「原型上的原始方法 .call(元素)」,不直接寫 el.remove()、el.attributes、document.createDocumentFragment():
+       <form> 裡取名叫 remove / attributes / localName 的子元素會蓋掉表單自己的同名屬性,<img name=…> 也會蓋掉 document 的方法。
+       第一版直接呼叫,被 <form><input name=remove></form> 騙到出錯、再從「出錯就照舊放進去」的退路溜進頁面
+       (2026-12-25 獨立審查在 Chromium 實測繞過)。所以現在:① 方法都先存起來 ② 出錯就清空,不放行。 */
+    const EP=Element.prototype, NP=Node.prototype, DP=Document.prototype;
+    const getter=(proto,name)=>Object.getOwnPropertyDescriptor(proto,name).get;
+    const gLocal=getter(EP,"localName"), gAttrs=getter(EP,"attributes"), gFirst=getter(NP,"firstChild"), gNext=getter(NP,"nextSibling"), gParent=getter(NP,"parentNode"), gType=getter(NP,"nodeType");
+    const fQSA=EP.querySelectorAll, fRemove=EP.remove, fRmAttr=EP.removeAttribute, fReplaceKids=EP.replaceChildren;
+    const fAppend=NP.appendChild, fInsert=NP.insertBefore, fReplace=NP.replaceChild, fRemoveChild=NP.removeChild;
+    const fImport=DP.importNode, fCreate=DP.createElement, fFrag=DP.createDocumentFragment;
+    if(!dI||!dI.set||!dO||!dO.set||!nIA||!fQSA||!fRemove||!gLocal||!gAttrs) return;
+    const BAD_EL=/^(script|iframe|frame|frameset|object|embed|applet|base|meta|link|style|form|template|noscript|noembed|noframes|xmp|plaintext|math|animate|set|animatetransform|animatemotion|portal|fencedframe)$/i;
+    const URL_AT=/^(href|src|action|formaction|data|poster|background|ping|srcset|manifest|codebase|cite|longdesc|classid|archive|icon|xlink:href|xml:base)$/i;
+    /* 瀏覽器比對網址開頭時會忽略控制字元和空白(java&#9;script: 也算),所以先拿掉再比 */
+    const badUrl=v=>{ const s=String(v).replace(/[\u0000-\u0020\u007f-\u00a0\u1680\u2000-\u200f\u2028\u2029\u202f\u205f\u3000\ufeff]/g,"").toLowerCase();
+      return /^(javascript|vbscript|livescript|mocha):/.test(s) || (/^data:/.test(s) && !/^data:image\/(png|jpe?g|gif|webp|avif)[;,]/.test(s)); };
+    function clean(root){
+      const all=fQSA.call(root,"*");
+      for(let i=0;i<all.length;i++){ const el=all[i], tag=gLocal.call(el);
+        if(BAD_EL.test(tag)){ fRemove.call(el); continue; }
+        const at=gAttrs.call(el);
+        for(let j=at.length-1;j>=0;j--){ const a=at[j], n=a.name.toLowerCase();
+          /* 最後一條:<img name=getElementById> 會讓 document.getElementById 變成那張圖,整站壞掉(不會執行程式,但會一直壞到清資料) */
+          if(n.indexOf("on")===0 || n==="srcdoc" || (URL_AT.test(n) && badUrl(a.value)) || (n==="name" && tag==="img" && (a.value in document))) fRmAttr.call(el,a.name); }
+      }
+    }
+    /* ctxOf:照「之後要放進去的那個元素」的標籤和命名空間解析(table、select、svg 裡的解析規則都不一樣) */
+    const ctxOf=p=>(p&&gType.call(p)===1)?fImport.call(inert,p,false):fCreate.call(inert,"body");
+    function parse(p,html){ const ctx=ctxOf(p); dI.set.call(ctx,html); clean(ctx);
+      const frag=fFrag.call(document); let c; while((c=gFirst.call(ctx))) fAppend.call(frag,c); return frag; }
+    const empty=el=>{ let c; while((c=gFirst.call(el))) fRemoveChild.call(el,c); };
+    Object.defineProperty(Element.prototype,"innerHTML",{configurable:true,enumerable:dI.enumerable,get:dI.get,set(v){
+      const html=v==null?"":String(v);
+      if(html.indexOf("<")<0){ dI.set.call(this,html); return; }   // 沒有 < 就生不出任何元素,照原本的路走
+      let frag; try{ frag=parse(this,html); }catch(e){ empty(this); try{ console.error("[過濾] 這段內容解析失敗,沒有放進畫面",e); }catch(_){} return; }   // 出錯就清空這一塊,絕不把沒過濾的內容放進頁面
+      if(fReplaceKids) fReplaceKids.call(this,frag); else { empty(this); fAppend.call(this,frag); }
+    }});
+    Object.defineProperty(Element.prototype,"outerHTML",{configurable:true,enumerable:dO.enumerable,get:dO.get,set(v){
+      const p=gParent.call(this); if(!p||gType.call(p)===9){ dO.set.call(this,v); return; }   // 沒有父節點是空操作、父節點是文件會丟錯,原本的在這兩種情況都不會寫入內容
+      fReplace.call(p,parse(p,v==null?"":String(v)),this);   // parse 出錯就整個丟出去,什麼都不寫
+    }});
+    Element.prototype.insertAdjacentHTML=function(pos,v){
+      const w=String(pos).toLowerCase(), out=(w==="beforebegin"||w==="afterend"), p=out?gParent.call(this):this;
+      if(!/^(beforebegin|afterbegin|beforeend|afterend)$/.test(w)||!p||gType.call(p)===9) return nIA.call(this,pos,"");   // 位置寫錯或放不進去:讓原本的丟它該丟的錯,但不帶內容
+      const frag=parse(p,String(v));
+      if(w==="beforebegin") fInsert.call(p,frag,this); else if(w==="afterbegin") fInsert.call(this,frag,gFirst.call(this));
+      else if(w==="beforeend") fAppend.call(this,frag); else fInsert.call(p,frag,gNext.call(this));
+    };
+  }catch(_){}
+})();
+/* 畫面上的 data-* 值拿來當物件的鍵之前先擋這三個名字:被塞進來的 data-t="__proto__" 會讓輸入的字寫到所有物件共用的原型上 */
+const PROTO_KEY=/^(__proto__|constructor|prototype)$/;
 /* ============================================================
    ★ 你的學習內容全部在這個 DATA 區 ★
    對話/歌詞：句子裡想標的字寫進該句的 notes（會自動加底線可點）
@@ -5678,7 +5745,7 @@ function renderLog(){
   const box=$("#ex-log");
   if(!exLog.length){ box.innerHTML=""; return; }
   const avg=Math.round(exLog.reduce((s,r)=>s+r.ok/r.total,0)/exLog.length*100);
-  const rows=exLog.map(r=>{ const emo=r.ok===r.total?(" "+svgIcon(ICON.star,13)):(r.ok>=Math.ceil(r.total*0.6)?(" "+svgIcon(ICON.check,13)):""); return `<div class="ex-log-row"><span>第 ${r.n} 輪</span><b>答對 ${r.ok} / ${r.total}${emo}</b></div>`; }).join("");
+  const rows=exLog.map(r=>{ const emo=r.ok===r.total?(" "+svgIcon(ICON.star,13)):(r.ok>=Math.ceil(r.total*0.6)?(" "+svgIcon(ICON.check,13)):""); return `<div class="ex-log-row"><span>第 ${esc(r.n)} 輪</span><b>答對 ${esc(r.ok)} / ${esc(r.total)}${emo}</b></div>`; }).join("");
   box.innerHTML=`<div class="ex-log-head"><span class="ex-log-title">📋 練習紀錄 · Historial</span><span class="ex-log-avg">平均/Media ${avg}%</span><button class="ex-show" id="ex-log-clear">清除<span class="es2">Borrar</span></button></div>${rows}`;
   $("#ex-log-clear").onclick=()=>{ exLog=[]; localStorage.setItem(EXKEY,"[]"); renderLog(); };
 }
@@ -5690,7 +5757,7 @@ newRound(); renderLog();
 function gatherProgress(){ const o={}; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k&&k.indexOf("miEspanol.")===0) o[k]=localStorage.getItem(k); } return o; }
 $("#exp").onclick=()=>{ const blob=new Blob([JSON.stringify({app:"miEspanol",ver:1,fecha:new Date().toISOString(),data:gatherProgress()},null,2)],{type:"application/json"}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="mi-espanol-progreso.json"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); };
 $("#imp").onclick=()=>$("#imp-file").click();
-$("#imp-file").onchange=e=>{ const f=e.target.files[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{ try{ const j=JSON.parse(r.result); const d=(j&&j.data)?j.data:j; let n=0; Object.keys(d).forEach(k=>{ if(k.indexOf("miEspanol.")===0){ localStorage.setItem(k,d[k]); n++; } }); if(n){ alert("匯入成功!頁面將重新整理。"); location.reload(); } else { alert("這個檔案裡沒有可匯入的進度。"); } }catch(err){ alert("匯入失敗:檔案格式不正確。"); } }; r.readAsText(f); e.target.value=""; };
+$("#imp-file").onchange=e=>{ const f=e.target.files[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{ try{ const j=JSON.parse(r.result); const d=(j&&j.data)?j.data:j; let n=0; Object.keys(d).forEach(k=>{ if(k.indexOf("miEspanol.")===0&&typeof d[k]==="string"&&k!=="miEspanol.syncCode"&&k!=="miEspanol.syncAt"){ localStorage.setItem(k,d[k]); n++; } });   /* 2026-12-25 只收字串;備份檔不能換掉這台的同步碼。匯出的備份裡有這兩欄,匯入時故意不採用:不然別人給的備份檔可以把這台連到他的同步碼。要連結兩台請用同步碼。 */ if(n){ alert("匯入成功!頁面將重新整理。"); location.reload(); } else { alert("這個檔案裡沒有可匯入的進度。"); } }catch(err){ alert("匯入失敗:檔案格式不正確。"); } }; r.readAsText(f); e.target.value=""; };
 $("#reset-all").onclick=()=>{ if(confirm("確定要清除『全部』進度嗎?(單字卡、練習紀錄、自己加的歌)\n此動作無法復原,建議先按「匯出備份」。")){ const ks=[]; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k&&k.indexOf("miEspanol.")===0) ks.push(k); } ks.forEach(k=>localStorage.removeItem(k)); location.reload(); } };
 
 /* ===== 手機/電腦 進度同步 (Upstash KV via /api/sync) ===== */
@@ -5726,7 +5793,7 @@ $("#reset-all").onclick=()=>{ if(confirm("確定要清除『全部』進度嗎?(
       const localAt=Number(localStorage.getItem(ATKEY)||0), cloudAt=Number((j.payload&&j.payload.updatedAt)||0);
       if(opts.adopt || cloudAt>localAt){ const d=(j.payload&&j.payload.data)||{};
         Object.keys(progressData()).forEach(k=>localStorage.removeItem(k));
-        Object.keys(d).forEach(k=>{ if(k.indexOf("miEspanol.")===0) _set(k,d[k]); });
+        Object.keys(d).forEach(k=>{ if(k.indexOf("miEspanol.")===0&&typeof d[k]==="string"&&k!==CODEKEY&&k!==ATKEY) _set(k,d[k]); });   /* 2026-12-25 只收字串;同步碼和時間戳不從雲端資料拿 */
         _set(ATKEY,String(cloudAt||Date.now())); _set(CODEKEY,code); setState("已更新 ✓",true); reloading=true; location.reload();
       } else { setState("已同步 ✓",true); if(blocked) schedulePush(); }   // 拉不到的那段時間有存檔沒傳,現在補
     }catch(e){ if(code===my) failState(e); } }
@@ -5810,10 +5877,10 @@ const VBKEY="miEspanol.vbStats"; let vbStats=lsGet(VBKEY,{});
 function vbLog(inf,t,ok){ const k=inf+"|"+t; const s=vbStats[k]=vbStats[k]||{n:0,ok:0}; s.n++; if(ok)s.ok++; try{localStorage.setItem(VBKEY,JSON.stringify(vbStats));}catch(_){} }
 function vbWeight(v,t){ const s=vbStats[v.inf+"|"+t]; if(!s||!s.n) return 2; return 1+4*(s.n-s.ok)/s.n; }  /* 沒練過 2、全對 1、全錯 5 */
 function vbWeak(t){ return VERBOS.map(v=>({v:v,s:vbStats[v.inf+"|"+t]})).filter(x=>x.s&&x.s.n>=2&&x.s.ok/x.s.n<0.75).sort((a,b)=>a.s.ok/a.s.n-b.s.ok/b.s.n).slice(0,4); }
-function vbTenseTotals(t){ let n=0,ok=0; Object.keys(vbStats).forEach(k=>{ if(t==="mix"||k.endsWith("|"+t)){ n+=vbStats[k].n; ok+=vbStats[k].ok; } }); return {n:n,ok:ok}; }
+function vbTenseTotals(t){ let n=0,ok=0; Object.keys(vbStats).forEach(k=>{ if(t==="mix"||k.endsWith("|"+t)){ const s=vbStats[k]||{}; n+=(+s.n||0); ok+=(+s.ok||0); } }); return {n:n,ok:ok}; }
 function vbScoreLine(){ const T=vbTenseTotals(vbTense); const w=vbWeak(vbTense==="mix"?"pres":vbTense);
   return (vbScore.total?"本回合 "+vbScore.ok+" / "+vbScore.total+" · ":"")+(T.n?"這個時態累計 "+T.ok+" / "+T.n:"這個時態還沒練過")+
-    (w.length&&vbTense!=="mix"?`<div class="vb-weak">常錯:${w.map(x=>esc(x.v.inf)+" "+x.s.ok+"/"+x.s.n).join(" · ")}(會比較常出)</div>`:""); }
+    (w.length&&vbTense!=="mix"?`<div class="vb-weak">常錯:${w.map(x=>esc(x.v.inf)+" "+esc(x.s.ok)+"/"+esc(x.s.n)).join(" · ")}(會比較常出)</div>`:""); }
 function vbPick(){ const t0=(vbTense==="mix")?TKEYS[Math.floor(Math.random()*TKEYS.length)]:vbTense;
   let tot=0; const ws=VERBOS.map(v=>{ const w=vbWeight(v,t0); tot+=w; return w; }); let r=Math.random()*tot, vi=0; while(vi<VERBOS.length-1&&(r-=ws[vi])>0)vi++;
   const v=VERBOS[vi]; if(!v[t0]||!v[t0][1]||v[t0][1]==="—"||(VB_SKIP[t0]||[]).includes(v.inf)){ return vbPick(); } const PP=t0==="impv"?[1,2,5]:[0,1,2,3,5]; const p=PP[Math.floor(Math.random()*PP.length)];   /* 不考 vosotros:本站教拉美;命令式考 tú / usted / ustedes */ const t=t0; vbQ={v:v,p:p,t:t,ans:v[t][p]}; }
@@ -7490,7 +7557,7 @@ function mkEscr(){ const box=$("#dl-mock"); if(!box) return; const x=dl.mk.sec.e
           <textarea class="dl-wta mk-in" data-t="${r.tk}" data-w="${w0}-${w1}" lang="es" spellcheck="false">${esc(v||"")}</textarea><div class="dl-wc" data-wc="${r.tk}"></div></div>`; }).join("")+
       `<div class="dl-acts"><button class="btn" id="mk-wsub" type="button">交卷</button><button class="btn sec" id="mk-back" type="button">先離開(時間照走)</button></div>`;
     const wc=ta=>{ const el=box.querySelector(`[data-wc="${ta.dataset.t}"]`); if(!el||!ta.dataset.w) return; const [a,b]=ta.dataset.w.split("-").map(Number), n=dlWords(ta.value); el.className="dl-wc "+(n<a?"lo":n>b?"hi":"ok"); el.textContent=`${n} 個字 · 目標 ${a}–${b}`; };
-    box.querySelectorAll(".mk-in").forEach(el=>{ if(el.dataset.w) wc(el); el.oninput=()=>{ const t=el.dataset.t;
+    box.querySelectorAll(".mk-in").forEach(el=>{ if(el.dataset.w) wc(el); el.oninput=()=>{ const t=el.dataset.t; if(PROTO_KEY.test(t)||PROTO_KEY.test(el.dataset.i||"")) return;
       if(el.dataset.i!=null){ const V=(x.v[t]&&typeof x.v[t]==="object")?x.v[t]:(x.v[t]={}); V[el.dataset.i]=el.value; } else { x.v[t]=el.value; wc(el); } dlSave(); }; });
     $("#mk-wsub").onclick=()=>{ if(!confirm("交卷後不能改,要交嗎?")) return; x.st="score"; mkWRecs(); dlSave(); mkEscr(); };
     $("#mk-back").onclick=()=>mkHome();
@@ -7509,7 +7576,7 @@ function mkEscr(){ const box=$("#dl-mock"); if(!box) return; const x=dl.mk.sec.e
   dlBindSpk(box);
   $("#mk-back").onclick=()=>mkHome();
   if(fin) return;
-  box.querySelectorAll(".mk-rates").forEach(g=>g.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{ const s=(x.self=x.self||{}), o=(s[g.dataset.id]=s[g.dataset.id]||{}); o[b.dataset.c]=+b.dataset.v; dlSave();
+  box.querySelectorAll(".mk-rates").forEach(g=>g.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{ if(PROTO_KEY.test(g.dataset.id)||PROTO_KEY.test(b.dataset.c)) return; const s=(x.self=x.self||{}), o=(s[g.dataset.id]=s[g.dataset.id]||{}); o[b.dataset.c]=+b.dataset.v; dlSave();
     g.querySelectorAll(`.chip[data-c="${b.dataset.c}"]`).forEach(c=>c.classList.toggle("active",c===b));
     const sc=mkTaskSc(g.dataset.id), h=box.querySelector(`[data-sch="${g.dataset.id}"]`); if(h) h.textContent=sc?` · ${sc.p} / 25${sc.ai?"(AI 估)":"(自評)"}`:""; }));
   const busy=x.busy=x.busy||{};
@@ -7633,7 +7700,7 @@ function renderHeat(){
     let cl=""; if(n>=30)cl="h4"; else if(n>=15)cl="h3"; else if(n>=5)cl="h2"; else if(n>=1)cl="h1";
     if(xp.frozen[ds])cl="frozen";
     if(ds===dayStr())cl+=" today";
-    html+=`<span class="heat-c ${cl}" title="${ds} · 練習 ${n} 次"></span>`; }
+    html+=`<span class="heat-c ${cl}" title="${esc(ds)} · 練習 ${esc(n)} 次"></span>`; }
   grid.innerHTML=html+"</div>";
   const hs=document.querySelector(".heat-scroll"); if(hs)hs.scrollLeft=hs.scrollWidth; }
 /* 2026-11-10 錯題本改版:「錯題重點」依文法規則分組,同一條錯 2 次以上打 ★;「全部錯題」依題型分組,每題可單獨重做 */
@@ -7764,7 +7831,7 @@ function renderProgreso(){
   const today=xpToday(), goal=xp.goal||30, pct=Math.min(1,today/goal);
   g.innerHTML=`<div class="pg-h">${svgIcon(ICON.target,16)} 每日目標 · XP</div>
     <div class="goal-row">
-      <div class="goal-ring"><svg width="92" height="92" viewBox="0 0 92 92"><circle cx="46" cy="46" r="40" fill="none" stroke="var(--line)" stroke-width="9"/><circle cx="46" cy="46" r="40" fill="none" stroke="${pct>=1?"var(--good)":"var(--terra)"}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(pct*251.3).toFixed(1)} 251.3"/></svg><div class="gr-n">${today}<small>/ ${goal} XP</small></div></div>
+      <div class="goal-ring"><svg width="92" height="92" viewBox="0 0 92 92"><circle cx="46" cy="46" r="40" fill="none" stroke="var(--line)" stroke-width="9"/><circle cx="46" cy="46" r="40" fill="none" stroke="${pct>=1?"var(--good)":"var(--terra)"}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(pct*251.3).toFixed(1)} 251.3"/></svg><div class="gr-n">${esc(today)}<small>/ ${esc(goal)} XP</small></div></div>
       <div class="goal-stats">
         <div class="gstat"><div class="n">${curStreak()}</div><div class="l">連續天數(最佳 ${Number.isInteger(stats.best)?stats.best:0})</div></div>
         <div class="gstat"><div class="n">${Number.isInteger(xp.freezes)?xp.freezes:0}</div><div class="l">連勝保護卡(上限 3)</div></div>
