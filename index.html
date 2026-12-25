@@ -7942,7 +7942,9 @@ function rtClean(r){ const A=Array.isArray, bad=[];
   const dp=r.drillP; if(dp&&!(A(dp.q)&&A(dp.res)&&(dp.v==null||A(dp.v)))) bad.push("drillP");
   const cp=r.cardsP; if(cp&&!(A(cp.q)&&cp.q.every(x=>A(x)&&typeof x[0]==="string"))) bad.push("cardsP");
   const vp=r.verbP; if(vp&&!(A(vp.q)&&vp.q.every(x=>A(x)&&typeof x[0]==="string")&&Number.isInteger(vp.k))) bad.push("verbP");
-  const sp=r.sayP; if(sp&&!(A(sp.q)&&sp.q.every(x=>SAY.some(y=>y.id===x))&&Number.isInteger(sp.k)&&sp.k>=0)) bad.push("sayP");
+  const sp=r.sayP; if(sp&&!(A(sp.q)&&sp.q.every(x=>SAY.some(y=>y.id===x))&&Number.isInteger(sp.k)&&sp.k>=0&&(sp.ok==null||Number.isInteger(sp.ok)))) bad.push("sayP");
+  /* 2026-12-25 計數欄位只收整數:這幾個數字會印在首頁「做完了」那行,同步或手改帶進來的字串不能進畫面 */
+  ["drillOk","drillN","stOk","stN","sayOk","sayN","verbOk","verbN","cardsN"].forEach(k=>{ if(r[k]!=null&&!Number.isInteger(r[k])) bad.push(k); });
   bad.forEach(k=>delete r[k]); return bad.length; }
 function rtCatRank(w){ const i=RT_CATS.indexOf(catOf(w)); return i<0?RT_CATS.length:i; }
 /* ===== 第 3 步「換你說」(2026-12-23 試做) =====
@@ -8170,7 +8172,7 @@ function renderHoy(){
     const sum=[r.drillN?`練題 ${r.drillOk} / ${r.drillN}${r.stN!=null?`(這站 ${r.stN} 題對 ${r.stOk} 題${r.pass?",過了":""})`:""}`:"", r.sayN?`開口說出 ${r.sayOk} / ${r.sayN} 句`:"", r.verbN?`認動詞 ${r.verbOk} / ${r.verbN}`:"", r.cardsN?`單字 ${r.cardsN} 張`:""].filter(Boolean).join(" · ");
     const nAll=POOL.filter(e=>e.g===title).length;
     head=`<h2 class="hoy-hi">¡Listo!<span>今天的五分鐘做完了</span></h2>`;
-    foot=`${sum?`<p class="rt-sum">${sum}</p>`:""}<p class="rt-next">${ss?`連續 ${ss} 天。`:""}${esc(tmr)}。</p>`+
+    foot=`${sum?`<p class="rt-sum">${esc(sum)}</p>`:""}<p class="rt-next">${ss?`連續 ${ss} 天。`:""}${esc(tmr)}。</p>`+
       `<div class="rt-more"><p class="rt-more-h">再練十分鐘</p><div class="rt-more-row">`+
       `<button class="chip" type="button" data-more="note">看完整筆記:${esc(title)}</button>`+
       (nAll>(r.drillN||0)?`<button class="chip" type="button" data-more="all">這站全部 ${nAll} 題</button>`:"")+
