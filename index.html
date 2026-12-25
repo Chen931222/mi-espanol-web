@@ -5255,7 +5255,7 @@ function nextIvLabel(es,grade){ const e=(store[es]&&typeof store[es]==="object")
   if(grade===0)return "今天"; if(grade===1)lv=Math.min(LADDER.length-1,lv+1); else lv=Math.min(LADDER.length-1,lv+2);
   return LADDER[lv]===0?"今天":(LADDER[lv]+"天"); }
 function dayStr(t){ const d=t?new Date(t):new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
-function curStreak(){ const t=dayStr(),y=dayStr(Date.now()-DAY); return (stats.last===t||stats.last===y)?(stats.streak||0):0; }
+function curStreak(){ const t=dayStr(),y=dayStr(Date.now()-DAY); const n=stats.streak; return (stats.last===t||stats.last===y)&&Number.isInteger(n)&&n>0?n:0; }   /* 2026-12-25 只回整數:這個數字會直接印進四個畫面,同步或手改帶進來的字串不能進去 */
 function bumpStreak(){ const t=dayStr(); stats.total=(stats.total||0)+1; stats.days=stats.days||{}; stats.days[t]=(stats.days[t]||0)+1;
   if(stats.last!==t){ const y=dayStr(Date.now()-DAY); stats.streak=(stats.last===y)?((stats.streak||0)+1):1; stats.last=t; if(stats.streak>(stats.best||0))stats.best=stats.streak; }
   saveStats(); }
@@ -7766,13 +7766,13 @@ function renderProgreso(){
     <div class="goal-row">
       <div class="goal-ring"><svg width="92" height="92" viewBox="0 0 92 92"><circle cx="46" cy="46" r="40" fill="none" stroke="var(--line)" stroke-width="9"/><circle cx="46" cy="46" r="40" fill="none" stroke="${pct>=1?"var(--good)":"var(--terra)"}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(pct*251.3).toFixed(1)} 251.3"/></svg><div class="gr-n">${today}<small>/ ${goal} XP</small></div></div>
       <div class="goal-stats">
-        <div class="gstat"><div class="n">${curStreak()}</div><div class="l">連續天數(最佳 ${stats.best||0})</div></div>
-        <div class="gstat"><div class="n">${xp.freezes||0}</div><div class="l">連勝保護卡(上限 3)</div></div>
-        <div class="gstat"><div class="n">${xp.total||0}</div><div class="l">總 XP</div></div>
+        <div class="gstat"><div class="n">${curStreak()}</div><div class="l">連續天數(最佳 ${Number.isInteger(stats.best)?stats.best:0})</div></div>
+        <div class="gstat"><div class="n">${Number.isInteger(xp.freezes)?xp.freezes:0}</div><div class="l">連勝保護卡(上限 3)</div></div>
+        <div class="gstat"><div class="n">${Number.isInteger(xp.total)?xp.total:0}</div><div class="l">總 XP</div></div>
         <div class="gstat"><div class="n">${Math.min(routeOk().st+(routeFin()?0:1),ROUTE.length)}<small> / ${ROUTE.length}</small></div><div class="l">${routeFin()?"站,都走完了":"走到第幾站"}</div></div>
         <div class="gstat"><div class="n">${CARDS.filter(w=>cardStatus(w.es)).length}</div><div class="l">背過的單字</div></div>
         <div class="gstat"><div class="n">${learnedCount()}</div><div class="l">已學會(隔一週還記得)</div></div>
-        <div class="gstat"><div class="n">${stats.total||0}</div><div class="l">累積練習次數</div></div>
+        <div class="gstat"><div class="n">${Number.isInteger(stats.total)?stats.total:0}</div><div class="l">累積練習次數</div></div>
       </div>
     </div>
     <div class="goal-set">每日目標:${[10,30,50,100].map(v=>`<button class="chip${v===goal?" active":""}" data-g="${v}">${v} XP</button>`).join("")}<span>答對 +2~3 · 有練 +1 · 配對完成 +10</span></div>`;
